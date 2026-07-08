@@ -1,43 +1,82 @@
+<p align="center">
+  <img src="public/pwa-icon-512.png" alt="ArenaIQ Logo" width="120" />
+</p>
 
-# WorldCup ArenaIQ - Stadium Operations & Fan Experience SaaS
+<h1 align="center">⚽ WorldCup ArenaIQ — Mobile PWA</h1>
 
-### 🔗 Local Application Link: [http://localhost:5173/](http://localhost:5173/)
+<p align="center">
+  <strong>AI-Powered Stadium Operations & Fan Experience Dashboard</strong><br/>
+  A Progressive Web App built for the FIFA World Cup 2026 at MetLife Stadium
+</p>
 
-**ArenaIQ** is a premium stadium operations command center and fan concierge dashboard designed for the **FIFA World Cup 2026** at MetLife Stadium. Built with React and styled with clean, high-performance CSS, it integrates generative AI intelligence to support stadium coordinators, volunteers, and fans in real time.
+<p align="center">
+  <a href="https://utkarshpatil3657-cyber.github.io/worldcup-arena-iq-mobile/">
+    <img src="https://img.shields.io/badge/🚀_Live_App-GitHub_Pages-0d9488?style=for-the-badge" alt="Live App"/>
+  </a>
+  <img src="https://img.shields.io/badge/React-18-61dafb?style=for-the-badge&logo=react" alt="React"/>
+  <img src="https://img.shields.io/badge/Vite-8-646cff?style=for-the-badge&logo=vite" alt="Vite"/>
+  <img src="https://img.shields.io/badge/PWA-Installable-f59e0b?style=for-the-badge&logo=pwa" alt="PWA"/>
+  <img src="https://img.shields.io/badge/Gemini_AI-Integrated-4285f4?style=for-the-badge&logo=google" alt="Gemini AI"/>
+</p>
+
+---
+
+## 📲 Install on Your Phone
+
+> Open the live link below on your mobile browser and install it as a native app!
+
+### 🔗 Live Application: [https://utkarshpatil3657-cyber.github.io/worldcup-arena-iq-mobile/](https://utkarshpatil3657-cyber.github.io/worldcup-arena-iq-mobile/)
+
+| Platform | How to Install |
+|----------|---------------|
+| **Android** | Open in Chrome → Tap ⋮ menu → **"Install app"** or **"Add to Home Screen"** |
+| **iOS** | Open in Safari → Tap Share ↗ → **"Add to Home Screen"** |
+| **Desktop** | Open in Chrome → Click the install icon in the address bar |
+
+Once installed, the app runs **fullscreen like a native app** — no browser chrome!
 
 ---
 
 ## 🌟 Key Features
 
-1. **Multilingual Localization & RTL (Arabic) Support**
-   - Fully localized UI strings supporting **English**, **Spanish (Español)**, **French (Français)**, **German (Deutsch)**, and **Arabic (العربية)**.
-   - Dynamic direction layout mirroring: selecting Arabic automatically transitions the layout to **Right-to-Left (RTL)** mode, mirroring the sidebar, toast notifications, drawers, and chat bubbles for local compatibility.
+### 🏟️ Stadium Operations Command Center
+- **Real-time Crowd Heatmap** — Interactive SVG stadium map showing live sector density
+- **Incident Dispatcher** — Log, assign, and track stadium incidents with severity levels
+- **Sector Drawer** — Click any sector for detailed crowd stats and quick-action deployment (Bypass Gates, Reroute Traffic, Increase Patrol)
 
-2. **Dynamic "Classic" Theme Selector**
-   - Customize dashboard styling on-the-fly. Switch between **Modern (Pitch Green)** and **Classic (Royal Blue & Athletic Gold)** themes.
-   - Smooth global fade transitions applied to backgrounds and borders for a premium user experience.
+### 🤖 AI-Powered Chatbot (Google Gemini)
+- Integrated **Google Gemini 2.5 Flash** chatbot with contextual stadium queries
+- **Agentic Command Parsing** — AI can execute real-time operations:
+  - `[COMMAND: CLEAR_BIN b3]` — Empty a waste bin
+  - `[COMMAND: SET_THEME classic]` — Switch dashboard theme
+  - `[COMMAND: SET_SIMULATION rush]` — Trigger crowd simulation
+  - `[COMMAND: REPORT_INCIDENT ...]` — Dispatch a new incident
+- Floating chatbot widget accessible from any tab
 
-3. **Google AI Studio Gemini Chatbot Integration**
-   - Connect the chatbot systems to the official Google Gemini API (model `gemini-2.5-flash`) by configuring an API Key securely in the Settings panel (persisted locally via `localStorage`).
-   - Chatbots suggest contextual operations queries based on active page tabs.
+### 🌍 Multilingual & RTL Support
+- **5 Languages**: English, Spanish, French, German, Arabic
+- **Full RTL layout mirroring** for Arabic — sidebar, drawers, chat bubbles, and toasts all flip automatically
 
-4. **Agentic Action Parsing Command Center**
-   - Gemini responses are parsed by a central command loop to execute real-time operations on the dashboard.
-   - The model can invoke commands by embedding structured tags:
-     - Clear/empty trash bins: `[COMMAND: CLEAR_BIN b3]` (empties Sector 103 bin to 10%)
-     - Change dashboard theme: `[COMMAND: SET_THEME classic]`
-     - Trigger simulations: `[COMMAND: SET_SIMULATION rush]`
-     - Dispatch new incidents: `[COMMAND: REPORT_INCIDENT title="Spill" sector="S102" severity="warning" desc="Liquid spill"]`
+### 🎨 Dynamic Theming
+- **Modern Theme** — Deep teal & pitch green gradients
+- **Classic Theme** — Royal blue & athletic gold
+- Smooth CSS transitions between themes
 
-5. **Interactive Stadium Crowd Heatmap & Drawer**
-   - Clicking on sector blocks in the stadium SVG map slides open a **Sector Details Drawer**.
-   - Displays live sector crowd density, active incidents, and quick dispatch options (e.g. *Deploy Bypass Gate*, *Reroute Traffic*, *Increase Patrol*) to resolve crowds interactively.
+### ♻️ Sustainability Analytics
+- Waste bin monitoring grid with fill-level indicators
+- Energy consumption and water usage dashboards
+- Carbon footprint tracking with eco-score metrics
+
+### 📱 Mobile-First Design
+- **Bottom navigation bar** on mobile devices
+- **Responsive grids** that collapse cleanly on small screens
+- **Full-width sector drawers** on mobile
+- **Touch-friendly** chatbot interface
+- **PWA with offline support** via service worker caching
 
 ---
 
-## 📊 System Architecture & Flowchart
-
-The following diagram illustrates how user actions, settings, the interactive map, and the Gemini API coordinate through the central state loop:
+## 📊 System Architecture
 
 ```mermaid
 graph TD
@@ -69,42 +108,122 @@ graph TD
 
 ---
 
-## 🛠️ Local Setup and Installation
+## 🗂️ Project Structure
+
+```
+worldcup-arena-iq-mobile/
+├── .github/
+│   └── workflows/
+│       ├── ci.yml              # CI: lint + build on push/PR
+│       └── deploy.yml          # Auto-deploy to GitHub Pages
+├── public/
+│   ├── favicon.svg             # Browser tab icon
+│   └── pwa-icon-512.png        # PWA app icon (512x512)
+├── src/
+│   ├── components/
+│   │   ├── AIAssistant.jsx     # Full-page AI Concierge chat tab
+│   │   ├── AnalyticsSustainability.jsx  # Eco & sustainability dashboard
+│   │   ├── FloatingChatbot.jsx # Floating chatbot widget
+│   │   ├── IncidentDispatcher.jsx       # Incident management panel
+│   │   ├── OpsDashboard.jsx    # Main operations dashboard
+│   │   └── Sidebar.jsx         # Settings sidebar (language, theme)
+│   ├── utils/
+│   │   └── translations.js     # i18n translation strings
+│   ├── App.jsx                 # Root component + command parser
+│   ├── App.css                 # App-level styles
+│   ├── index.css               # Global design system + responsive styles
+│   └── main.jsx                # React entry point
+├── capacitor.config.json       # Capacitor native config
+├── vite.config.js              # Vite + PWA plugin config
+├── index.html                  # HTML entry with PWA meta tags
+├── package.json                # Dependencies & scripts
+└── README.md                   # This file
+```
+
+---
+
+## 🛠️ Local Development
 
 ### Prerequisites
-Make sure you have Node.js (version 18 or later) installed on your system.
+- **Node.js** v18 or later
+- **npm** v9 or later
 
-### Steps to Run
-1. Clone the repository and navigate to the project directory:
-   ```bash
-   cd Project1
-   ```
-2. Install the necessary dependencies:
-   ```bash
-   npm install
-   ```
-3. Start the Vite local development server:
-   ```bash
-   npm run dev
-   ```
-4. Open the displayed local port in your browser (default: `http://localhost:5173/`).
+### Quick Start
+
+```bash
+# Clone the repository
+git clone https://github.com/utkarshpatil3657-cyber/worldcup-arena-iq-mobile.git
+cd worldcup-arena-iq-mobile
+
+# Install dependencies
+npm install
+
+# Start the dev server
+npm run dev
+```
+
+Open [http://localhost:5173/](http://localhost:5173/) in your browser.
+
+### Build for Production
+
+```bash
+npm run build    # Outputs to ./dist with PWA service worker
+npm run preview  # Preview the production build locally
+```
 
 ---
 
-## 🔑 AI Studio Key Setup
+## 🔑 AI Chatbot Setup (Google Gemini)
 
-To activate real Gemini responses:
-1. Obtain an API Key from [Google AI Studio](https://aistudio.google.com/).
-2. In the ArenaIQ sidebar settings, locate the **Google AI Studio Key** field.
-3. Paste your key. You can toggle the eye icon to verify or mask it.
-4. Open the Floating Chatbot or the AI Concierge tab. The yellow "simulation fallback" alert will disappear, and you can chat with the real Gemini model!
+To activate real AI responses:
+
+1. Get an API Key from [Google AI Studio](https://aistudio.google.com/)
+2. In the app, open the **AI Concierge** tab or **Floating Chatbot**
+3. Paste your key in the API Key field in the header
+4. Start chatting — the AI can answer questions AND execute stadium operations!
+
+> **Note:** The chatbot works in simulation mode without an API key, providing pre-configured responses.
 
 ---
 
-## 🚀 CI/CD GitHub Actions Workflow
+## 🚀 CI/CD & Deployment
 
-A GitHub Actions workflow is configured in `.github/workflows/ci.yml`. On every push and pull request, the continuous integration script:
-- Provisions an environment with Node.js.
-- Installs production dependencies via `npm ci`.
-- Runs the Oxlint static code analyzer using `npm run lint`.
-- Compiles the production-ready assets using `npm run build`.
+### Continuous Integration (`.github/workflows/ci.yml`)
+On every push and pull request to `main`:
+- ✅ Installs dependencies via `npm ci`
+- ✅ Runs **Oxlint** static code analysis
+- ✅ Compiles production build
+
+### Auto-Deployment (`.github/workflows/deploy.yml`)
+On every push to `main`:
+- ✅ Builds the PWA production bundle
+- ✅ Deploys to **GitHub Pages** automatically
+- ✅ Live at: [https://utkarshpatil3657-cyber.github.io/worldcup-arena-iq-mobile/](https://utkarshpatil3657-cyber.github.io/worldcup-arena-iq-mobile/)
+
+---
+
+## 🧰 Tech Stack
+
+| Technology | Purpose |
+|-----------|---------|
+| **React 18** | Component-based UI framework |
+| **Vite 8** | Lightning-fast build tool & dev server |
+| **Vanilla CSS** | Custom design system with CSS variables |
+| **Vite PWA Plugin** | Service worker & manifest generation |
+| **Capacitor** | Native mobile app wrapper (Android) |
+| **Google Gemini API** | AI chatbot intelligence |
+| **GitHub Actions** | CI/CD pipeline |
+| **GitHub Pages** | Static hosting |
+
+---
+
+## 📜 License
+
+This project is open source and available for educational and demonstration purposes.
+
+---
+
+<p align="center">
+  Built with ❤️ for the FIFA World Cup 2026<br/>
+  <strong>WorldCup ArenaIQ</strong> — Making stadiums smarter, safer, and greener.
+</p>

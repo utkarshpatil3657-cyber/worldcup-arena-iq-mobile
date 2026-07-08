@@ -4,7 +4,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/worldcup-arena-iq/',
+  base: '/worldcup-arena-iq-mobile/',
   plugins: [
     react(),
     VitePWA({
